@@ -8,7 +8,6 @@
 #include <Adafruit_BMP280.h>
 
 // ======================== Debug por Serial ========================
-// Ponlo en 0 para el despliegue final (ahorra algo de energía)
 #define DEBUG_SERIAL 1
 #if DEBUG_SERIAL
   #define DBG(...) Serial.printf(__VA_ARGS__)
@@ -35,12 +34,11 @@ uint32_t devAddr = (uint32_t)0x007e6ae1;
 uint16_t userChannelsMask[6] = { 0x00FF, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000 };
 
 LoRaMacRegion_t loraWanRegion = LORAMAC_REGION_US915;
-DeviceClass_t   loraWanClass  = CLASS_A;          // <-- Clase A (antes era C)
-
-uint32_t appTxDutyCycle   = 5UL * 60UL * 1000UL;  // 5 minutos (300 000 ms)
+DeviceClass_t   loraWanClass  = CLASS_A;          
+uint32_t appTxDutyCycle   = 6UL * 60UL * 1000UL;  
 bool overTheAirActivation = true;
 bool loraWanAdr           = true;
-bool isTxConfirmed        = false;                // uplink SIN confirmar: ahorra batería
+bool isTxConfirmed        = false;                
 uint8_t appPort           = 2;
 uint8_t confirmedNbTrials = 4;                    // solo aplica si isTxConfirmed = true
 
@@ -68,7 +66,7 @@ static bool initBMP() {
     bmp.setSampling(Adafruit_BMP280::MODE_FORCED,
                     Adafruit_BMP280::SAMPLING_X2,    // temperatura
                     Adafruit_BMP280::SAMPLING_X16,   // presión
-                    Adafruit_BMP280::FILTER_OFF,     // sin filtro IIR (1 muestra por ciclo)
+                    Adafruit_BMP280::FILTER_OFF,     
                     Adafruit_BMP280::STANDBY_MS_500);
     bmpReady = true;
     DBG("BMP280 OK\n");
