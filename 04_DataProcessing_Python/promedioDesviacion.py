@@ -12,7 +12,7 @@ SALIDA = os.path.join(sys.argv[2] if len(sys.argv) > 2 else os.path.dirname(os.p
 
 df = pd.read_excel(ENTRADA, sheet_name="Datos")
 df = df.dropna(subset=["rssi", "snr"])
-df = df.drop_duplicates(subset=["device_id", "gateway", "fecha"])   # no contar dos veces el mismo paquete
+df = df.drop_duplicates(subset=["device_id", "gateway", "fecha"])  
 
 # Media y desviación estándar muestral (pandas usa n-1 por defecto)
 t = (df.groupby(["device_id", "gateway"])
@@ -34,6 +34,6 @@ print("\nValores como media ± desviación estándar muestral (n = número de pa
 with pd.ExcelWriter(SALIDA, engine="openpyxl") as w:
     tabla.to_excel(w, sheet_name="Promedios", index=False)
     ws = w.sheets["Promedios"]
-    for col in ws.columns:                              # ancho de columna automático
+    for col in ws.columns:                              #
         ws.column_dimensions[col[0].column_letter].width = max(len(str(c.value)) for c in col) + 3
 print(f"\nGuardado en: {SALIDA}")
