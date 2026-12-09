@@ -1,7 +1,5 @@
 """
 Promedio ± desviación estándar de RSSI y SNR por nodo y gateway.
-Entrada: datos_consolidados.xlsx (hoja "Datos")  ->  Salida: promedios_tesis.xlsx
-Requiere: pip install pandas openpyxl
 """
 import os
 import sys
